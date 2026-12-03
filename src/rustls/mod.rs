@@ -74,7 +74,7 @@ where
                 ClientConfig::builder()
                     .dangerous()
                     .with_custom_certificate_verifier(Arc::new(
-                        crate::rustls::verify::SkipServerVerification::default(),
+                        crate::rustls::verify::SkipServerVerification,
                     ))
                     .with_no_client_auth()
             } else {
@@ -84,7 +84,7 @@ where
 
                     let mut root_store =
                         rustls::RootCertStore { roots: webpki_roots::TLS_SERVER_ROOTS.to_vec() };
-                    let config = if let Some(ca) = self.certificate {
+                    if let Some(ca) = self.certificate {
                         let cert = ca
                             .try_into()
                             .map_err(|e| {
@@ -107,9 +107,7 @@ where
                         config.with_root_certificates(root_store)
                     } else {
                         config.with_root_certificates(root_store)
-                    };
-
-                    config
+                    }
                 };
 
                 #[cfg(feature = "__platform_rustls_verifier")]
