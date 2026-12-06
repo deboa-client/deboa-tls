@@ -11,21 +11,13 @@ license = "MIT OR Apache-2.0"
 rust-version = "1.85.0"
 
 [features]
-default = [
-  "rust-tls",
-  "default-rustls-provider",
-  "default-rustls-verifier",
-]
+default = ["rust-tls", "default-rustls-provider", "default-rustls-verifier"]
 
 runtime-tokio = []
 runtime-smol = []
 
-rust-tls = [
-  "rustls/tls12",
-  "dep:futures-io",
-  "dep:futures-rustls",
-]
-native-tls= []
+rust-tls = ["rustls/tls12", "dep:futures-io", "dep:futures-rustls"]
+native-tls = []
 
 default-rustls-verifier = ["__webpki_rustls_verifier"]
 webpki-rustls-verifier = ["__webpki_rustls_verifier"]
@@ -37,18 +29,26 @@ __platform_rustls_verifier = ["dep:rustls-platform-verifier"]
 default-rustls-provider = ["__rustls_aws_lc_rs"]
 no-provider = []
 aws-lc-rustls-provider = ["__rustls_aws_lc_rs"]
-ring-rustls-provider = ["__rustls_ring"]
+graviola-rustls-provider = ["__rustls_graviola"]
+symcrypt-rustls-provider = ["__rustls_symcrypt"]
 
 __rustls_aws_lc_rs = ["rustls/aws-lc-rs"]
-__rustls_ring = ["rustls/ring"]
+__rustls_graviola = ["dep:futures-rustls", "dep:rustls-graviola"]
+__rustls_symcrypt = ["dep:futures-rustls", "dep:rustls-symcrypt"]
 
 tcp = []
 quic = []
 
 [dependencies]
-deboa = { version = "0.1.5" }
+deboa = { version = "0.1.7" }
 futures-io = { version = "0.3", optional = true, default-features = false }
 futures-rustls = { version = "0.26", optional = true, default-features = false }
-rustls = { version = "0.23", optional = true, default-features = false }
+rustls = { version = "0.23.48", features = [
+  "hashbrown",
+  "tls12",
+  "prefer-post-quantum",
+], optional = true, default-features = false }
+rustls-graviola = { version = "0.4.6", optional = true }
+rustls-symcrypt = { version = "0.2.3", optional = true }
 rustls-platform-verifier = { version = "0.7.1", optional = true, default-features = false }
 webpki-roots = { version = "1.0.11", optional = true, default-features = false }
