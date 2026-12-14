@@ -699,12 +699,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "lazy_static"
-version = "1.5.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "20870f649af7073d53e38067b2a84312175d56ea15217e1b15bc83506ec50afb"
-
-[[package]]
 name = "libc"
 version = "0.2.190"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -941,10 +935,11 @@ checksum = "eec689c0bc40ff2458a5977b6619cb718087084a18e02a131c599b62d05e1a5f"
 
 [[package]]
 name = "rustls-symcrypt"
-version = "0.2.3"
+version = "0.3.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "51a60ef37ac1952a7805f074aa129b63a29332f2292cb9e33af396eb22dc44bf"
+checksum = "a5954d5c938c12f5fa0c886b19f2d7f5d4957a2c32767705b7f4a9a9500688ca"
 dependencies = [
+ "const-oid 0.9.6",
  "der 0.8.3",
  "pkcs1",
  "pkcs8",
@@ -1113,20 +1108,19 @@ checksum = "13c2bddecc57b384dee18652358fb23172facb8a2c51ccc10d74c157bdea3292"
 
 [[package]]
 name = "symcrypt"
-version = "0.5.1"
+version = "0.6.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "45f6e93e13900bae533f1f347c82d2fcf9d7ad7fffd7e58bc9fbd1b68575ca1c"
+checksum = "891b48402f8ae92e2fd89e0a0d8880a5e41951cda4ba78489d82073a2c5fa75b"
 dependencies = [
- "lazy_static",
  "libc",
  "symcrypt-sys",
 ]
 
 [[package]]
 name = "symcrypt-sys"
-version = "0.4.0"
+version = "0.5.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "0878df9feb068709a68ccdb5cc3201649201e79e823566863f6ca4db4b9201aa"
+checksum = "84adb483ee23d31f4ac57de80b75f23bac2e9828b119974a6938a467d1ade6dd"
 dependencies = [
  "libc",
 ]
